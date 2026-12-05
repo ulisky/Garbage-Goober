@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import clsx from 'clsx';
 import type { SortInput, SortResult } from '@/shared/types';
 import { Card, PageHeader, Pill } from '@/shared/ui';
@@ -6,6 +6,8 @@ import { awardPoints } from '@/game';
 import { classifyItem, isAiEnabled } from '@/services/ai';
 import { isNeedDescription } from '@/services/ai/mockRules';
 import { isPhotoGuess } from '@/services/ai/photoGuess';
+import { getAiConfigVersion, subscribeAiConfig } from '@/services/ai/userKey';
+import ConnectKey from './components/ConnectKey';
 import DescribeInput from './components/DescribeInput';
 import ExampleChips from './components/ExampleChips';
 import PhotoInput from './components/PhotoInput';
@@ -95,6 +97,7 @@ export default function SortPage() {
     tabRefs.current[next]?.focus();
   }
 
+  useSyncExternalStore(subscribeAiConfig, getAiConfigVersion); // re-render when a key is connected or removed
   const ai = isAiEnabled();
 
   return (
@@ -150,6 +153,8 @@ export default function SortPage() {
           />
         </div>
       </Card>
+
+      <ConnectKey />
 
       {busy && (
         <p role="status" aria-live="polite" className="rounded-xl bg-emerald-50 p-3 text-center font-medium text-emerald-800">
