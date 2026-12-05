@@ -19,6 +19,9 @@ interface Entry {
 }
 
 const MAX_RECENT = 5;
+/** Keep the loading state (and the in-flight guard) up briefly so instant offline answers can't be double-tapped. */
+const MIN_BUSY_MS = 500;
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const TABS: { id: Tab; label: string }[] = [
   { id: 'describe', label: 'Describe' },
   { id: 'snap', label: 'Snap' },
@@ -35,7 +38,6 @@ export default function SortPage() {
   const inFlight = useRef(false); // synchronous guard against rapid double taps
   const latest = useRef(0); // only the newest request may touch state
   const nextId = useRef(1);
-  const awarded = useRef(new Set<string>()); // mirrors the engine's once-per-item rule for this session
   const resultRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ describe: null, snap: null });
 
@@ -56,14 +58,13 @@ export default function SortPage() {
     const mine = ++latest.current;
     setBusy(true);
     try {
-      const result = await classifyItem(input);
+      const [result] = await Promise.all([classifyItem(input), sleep(MIN_BUSY_MS)]);
       if (latest.current !== mine) return;
       const entry: Entry = { id: nextId.current++, modality, result };
       setCurrent(entry);
       setRecent((r) => [entry, ...r].slice(0, MAX_RECENT));
-      const key = `${modality}:${result.itemName}`;
-      if (!isNeedDescription(result) && !awarded.current.has(key)) {
-        awarded.current.add(key);
+      // One attempt per completed submission. Repeat-item policy (daily de-dup) belongs to P5's engine.
+      if (!isNeedDescription(result)) {
         try {
           awardPoints(modality === 'photo' ? 'PHOTO_SORT' : 'SORT_ITEM', {
             refId: result.itemName,
