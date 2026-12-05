@@ -36,7 +36,7 @@ export const COVERAGE: Coverage[] = [
   { phrase: 'CFL bulb', category: 'hazardous', method: 'dropoff', mustMention: 'mercury' },
   { phrase: 'LED light bulb', category: 'landfill', method: 'trash' },
   { phrase: 'oil paint', category: 'hazardous', method: 'special-event' },
-  { phrase: 'latex paint', category: 'hazardous', method: 'dropoff', mustStep: ['until the paint is solid', 'Do not drop off liquid paint', 'Sanitation Convenience Center'], mustWarn: ['check with the center'] },
+  { phrase: 'latex paint', category: 'hazardous', method: 'dropoff', mustStep: ['Fully solidify it first', 'until no liquid remains', 'Do not bring liquid paint', 'Sanitation Convenience Center'], mustWarn: ['fully solidified'], mustMention: 'fully solidify latex or water-based paint' },
   { phrase: 'solidified latex paint', category: 'hazardous', method: 'dropoff', mustStep: ['Sanitation Convenience Center'] },
   { phrase: 'empty paint can', category: 'metal', method: 'curbside' },
   { phrase: 'milk carton', category: 'carton', method: 'curbside' },

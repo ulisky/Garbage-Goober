@@ -33,7 +33,8 @@ Philadelphia curbside does NOT accept: ${PHILLY_CURBSIDE_NO.join('; ')}.
 Plastics: only #1, #2 and #5 (empty, rinsed, caps ON), placed loose, never bagged. Clean paper cups and hard plastic takeout containers marked #1, #2 or #5 are accepted; soiled coffee cups, foam and unmarked disposable containers go in the trash.
 
 Routing:
-- Electronics, rechargeable or lithium batteries, fluorescent bulbs (CFL), tires, mattresses, bulky items and solidified latex paint -> method "dropoff" (tell the user to dry liquid latex out first and not to bring liquid paint) (Sanitation Convenience Centers, ${PHILLY_SCC_HOURS}).
+- Electronics, rechargeable or lithium batteries, fluorescent bulbs (CFL), tires, mattresses, bulky items and solidified latex paint -> method "dropoff" (Sanitation Convenience Centers, ${PHILLY_SCC_HOURS}).
+- Latex or water-based paint: tell the user to fully solidify it first (leave the lid off, or stir in kitty litter, until no liquid remains), then take it to a Sanitation Convenience Center. Never tell them to bring liquid paint.
 - Oil-based paint, chemicals, pesticides -> "special-event" (Household Hazardous Waste events). Propane tanks -> "special-event", and tell the user to confirm the receiving program accepts propane before they go.
 - Plastic bags and film -> "retailer-takeback". Alkaline AA/AAA batteries -> "retailer-takeback" (allowed in PA trash, but a store battery bin is better).
 - Usable clothing, shoes and furniture -> "donate". Food scraps -> "compost" (or "trash" if composting is not available).
