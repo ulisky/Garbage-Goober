@@ -1,0 +1,510 @@
+[
+  {
+    "barcode": "DEMO-001",
+    "name": "Coffee pods",
+    "brand": "Morning Cup",
+    "categoryTags": [
+      "coffee"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 4.99,
+    "packaging": [
+      {
+        "part": "Foil lid",
+        "material": "aluminum",
+        "weightPct": 5,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Pod body",
+        "material": "mixed plastic and foil",
+        "weightPct": 95,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 5,
+    "grade": "F",
+    "tip": "Most pods need special handling.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-002",
+    "name": "Ground coffee in steel can",
+    "brand": "Morning Cup",
+    "categoryTags": [
+      "coffee"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 6.49,
+    "packaging": [
+      {
+        "part": "Steel can",
+        "material": "steel",
+        "weightPct": 95,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 5,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 95,
+    "grade": "A",
+    "tip": "Empty the can before recycling.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-003",
+    "name": "Ground coffee in paper bag",
+    "brand": "Morning Cup",
+    "categoryTags": [
+      "coffee"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 5.49,
+    "packaging": [
+      {
+        "part": "Paper bag",
+        "material": "paper",
+        "weightPct": 70,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 30,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 70,
+    "grade": "B",
+    "tip": "Keep paper packaging clean and dry.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-004",
+    "name": "Water multipack",
+    "brand": "SparkleSpring",
+    "categoryTags": [
+      "water"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 5.99,
+    "packaging": [
+      {
+        "part": "PET bottles and caps",
+        "material": "PET #1 and PP #5",
+        "weightPct": 80,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 20,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 80,
+    "grade": "B",
+    "tip": "Empty bottles and leave caps on.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-005",
+    "name": "Water in aluminum cans",
+    "brand": "SparkleSpring",
+    "categoryTags": [
+      "water"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 6.99,
+    "packaging": [
+      {
+        "part": "Aluminum cans",
+        "material": "aluminum",
+        "weightPct": 98,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 2,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 98,
+    "grade": "A",
+    "tip": "Empty cans before recycling.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-006",
+    "name": "Water in cartons",
+    "brand": "SparkleSpring",
+    "categoryTags": [
+      "water"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 6.49,
+    "packaging": [
+      {
+        "part": "Cartons",
+        "material": "carton",
+        "weightPct": 90,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 10,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 90,
+    "grade": "A",
+    "tip": "Empty cartons before recycling.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-007",
+    "name": "Potato chips in bag",
+    "brand": "Crunch Club",
+    "categoryTags": [
+      "chips"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 3.49,
+    "packaging": [
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 100,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 0,
+    "grade": "F",
+    "tip": "The film bag does not go in the blue bin.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-008",
+    "name": "Potato chips in paper canister",
+    "brand": "Crunch Club",
+    "categoryTags": [
+      "chips"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 3.99,
+    "packaging": [
+      {
+        "part": "Paper canister",
+        "material": "paper",
+        "weightPct": 60,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 40,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 60,
+    "grade": "C",
+    "tip": "Check local guidance for mixed-material packaging.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-009",
+    "name": "Laundry pods in tub",
+    "brand": "Fresh Day",
+    "categoryTags": [
+      "laundry"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 12.99,
+    "packaging": [
+      {
+        "part": "Cardboard sleeve",
+        "material": "cardboard",
+        "weightPct": 10,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Tub",
+        "material": "mixed plastic",
+        "resinCode": 7,
+        "weightPct": 90,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 10,
+    "grade": "F",
+    "tip": "Check disposal instructions on the package.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-010",
+    "name": "Powder detergent in box",
+    "brand": "Fresh Day",
+    "categoryTags": [
+      "laundry"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 10.99,
+    "packaging": [
+      {
+        "part": "Cardboard box",
+        "material": "cardboard",
+        "weightPct": 95,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 5,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 95,
+    "grade": "A",
+    "tip": "Keep cardboard clean and dry.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-011",
+    "name": "Liquid detergent in jug",
+    "brand": "Fresh Day",
+    "categoryTags": [
+      "laundry"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 11.49,
+    "packaging": [
+      {
+        "part": "HDPE jug",
+        "material": "HDPE",
+        "weightPct": 95,
+        "recyclableInPhilly": true,
+        "resinCode": 2
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 5,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 95,
+    "grade": "A",
+    "tip": "Empty the jug and replace its cap.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-012",
+    "name": "Shampoo in mixed plastic bottle",
+    "brand": "Kind Hair",
+    "categoryTags": [
+      "shampoo"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 7.99,
+    "packaging": [
+      {
+        "part": "Paper label",
+        "material": "paper",
+        "weightPct": 15,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Bottle",
+        "material": "mixed plastic",
+        "resinCode": 7,
+        "weightPct": 85,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 15,
+    "grade": "F",
+    "tip": "Check disposal instructions on the package.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-013",
+    "name": "Shampoo bar in paper",
+    "brand": "Kind Hair",
+    "categoryTags": [
+      "shampoo"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 8.99,
+    "packaging": [
+      {
+        "part": "Paper wrapper",
+        "material": "paper",
+        "weightPct": 100,
+        "recyclableInPhilly": true
+      }
+    ],
+    "recyclabilityPct": 100,
+    "grade": "A",
+    "tip": "Keep the wrapper clean and dry.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-014",
+    "name": "Yogurt in foam cup",
+    "brand": "Good Spoon",
+    "categoryTags": [
+      "yogurt"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 1.49,
+    "packaging": [
+      {
+        "part": "Cup",
+        "material": "polystyrene",
+        "resinCode": 6,
+        "weightPct": 100,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 0,
+    "grade": "F",
+    "tip": "Foam does not go in the blue bin.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-015",
+    "name": "Yogurt in PP tub",
+    "brand": "Good Spoon",
+    "categoryTags": [
+      "yogurt"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 4.99,
+    "packaging": [
+      {
+        "part": "PP tub",
+        "material": "PP",
+        "weightPct": 95,
+        "recyclableInPhilly": true,
+        "resinCode": 5
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 5,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 95,
+    "grade": "A",
+    "tip": "Empty and rinse the tub.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-016",
+    "name": "Paper towels in film",
+    "brand": "Soft Leaf",
+    "categoryTags": [
+      "paper-towels"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 8.99,
+    "packaging": [
+      {
+        "part": "Paper packaging",
+        "material": "paper",
+        "weightPct": 85,
+        "recyclableInPhilly": true
+      },
+      {
+        "part": "Remaining packaging",
+        "material": "mixed non-recyclable material",
+        "weightPct": 15,
+        "recyclableInPhilly": false
+      }
+    ],
+    "recyclabilityPct": 85,
+    "grade": "B",
+    "tip": "Plastic film does not go in the blue bin.",
+    "source": "seed"
+  },
+  {
+    "barcode": "DEMO-017",
+    "name": "Paper-wrapped towels",
+    "brand": "Soft Leaf",
+    "categoryTags": [
+      "paper-towels"
+    ],
+    "stores": [
+      "target",
+      "walmart"
+    ],
+    "price": 9.99,
+    "packaging": [
+      {
+        "part": "Paper wrapper",
+        "material": "paper",
+        "weightPct": 100,
+        "recyclableInPhilly": true
+      }
+    ],
+    "recyclabilityPct": 100,
+    "grade": "A",
+    "tip": "Recycle the clean paper wrapper.",
+    "source": "seed"
+  }
+]
