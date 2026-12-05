@@ -64,7 +64,7 @@ No match → generic "Not sure: when in doubt, throw it out (contamination ruins
 - `ExampleChips`: "hair dryer without battery", "greasy pizza box", "AA batteries", "plastic grocery bag", "yogurt cup #5", "old t-shirt". Tap = fill + submit.
 - Loading state with a fun line ("Consulting the recycling oracle... ♻️").
 - **`SortResultCard`**: big category emoji + item name, method badge (colored: curbside emerald, dropoff sky, special-event amber, takeback violet, donate pink, compost lime, trash slate), summary sentence, numbered `steps`, `warnings` in a rose callout, confidence bar, tiny "via AI" / "via offline guide".
-  - If method ∈ `dropoff | special-event | retailer-takeback`: section "Where in Philly" → `<DropoffMiniList category={result.category} />` + link "See all on map" → `/dropoff?category=<category>`.
+  - If method ∈ `dropoff | special-event | retailer-takeback`: section "Where to take it nearby" → `<DropoffMiniList category={result.category} />` (it includes its own "See all on map" link).
   - If method = `curbside`: a "Philly blue bin ✅" callout: "Loose, not bagged. Caps on."
 - Award once per result: photo → `awardPoints('PHOTO_SORT', { refId: itemName, label: \`Photo-sorted ${itemName}\`, category })`, text → `awardPoints('SORT_ITEM', { ... })`.
 - Keep a short "Recently sorted" list in component state (or sessionStorage).
