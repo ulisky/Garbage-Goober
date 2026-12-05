@@ -4,6 +4,7 @@ import type { DisposalMethod, MaterialCategory, SortResult } from '@/shared/type
 import { Card } from '@/shared/ui';
 import { DropoffMiniList } from '@/features/dropoff/api';
 import { isNeedDescription } from '@/services/ai/mockRules';
+import { isPhotoGuess } from '@/services/ai/photoGuess';
 
 const EMOJI: Record<MaterialCategory, string> = {
   plastic: '🧴', paper: '📰', cardboard: '📦', glass: '🫙', metal: '🥫', carton: '🧃',
@@ -117,6 +118,16 @@ const SortResultCard = forwardRef<HTMLDivElement, Props>(function SortResultCard
               <DropoffMiniList category={result.category} />
             )}
           </section>
+        )}
+
+        {isPhotoGuess(result) && onDescribe && (
+          <button
+            type="button"
+            onClick={onDescribe}
+            className="rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+          >
+            Describe it to be sure
+          </button>
         )}
 
         <div>

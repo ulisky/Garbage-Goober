@@ -5,6 +5,7 @@ import { Card, PageHeader, Pill } from '@/shared/ui';
 import { awardPoints } from '@/game';
 import { classifyItem, isAiEnabled } from '@/services/ai';
 import { isNeedDescription } from '@/services/ai/mockRules';
+import { isPhotoGuess } from '@/services/ai/photoGuess';
 import DescribeInput from './components/DescribeInput';
 import ExampleChips from './components/ExampleChips';
 import PhotoInput from './components/PhotoInput';
@@ -63,8 +64,8 @@ export default function SortPage() {
       const entry: Entry = { id: nextId.current++, modality, result };
       setCurrent(entry);
       setRecent((r) => [entry, ...r].slice(0, MAX_RECENT));
-      // One attempt per completed submission. Repeat-item policy (daily de-dup) belongs to P5's engine.
-      if (!isNeedDescription(result)) {
+      // One attempt per completed submission (an unidentified photo or an offline photo guess earns nothing). Repeat-item policy (daily de-dup) belongs to P5's engine.
+      if (!isNeedDescription(result) && !isPhotoGuess(result)) {
         try {
           awardPoints(modality === 'photo' ? 'PHOTO_SORT' : 'SORT_ITEM', {
             refId: result.itemName,

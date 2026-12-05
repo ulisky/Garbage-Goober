@@ -1,5 +1,6 @@
 import type { SortInput, SortResult } from '@/shared/types';
 import { mockClassify } from './mockRules';
+import { guessFromPhoto, photoGuessResult } from './photoGuess';
 import { normalizeResult } from './normalize';
 import { callAnthropic, callOpenAI } from './providers';
 
@@ -26,6 +27,15 @@ export function isAiEnabled(): boolean {
   return readConfig() !== null;
 }
 
+/** Offline answer. Photo-only input gets the experimental color guess, else the "describe it" prompt. */
+async function offlineClassify(input: SortInput): Promise<Omit<SortResult, 'source'>> {
+  if (!input?.text?.trim() && input?.imageDataUrl) {
+    const guess = await guessFromPhoto(input.imageDataUrl);
+    if (guess) return photoGuessResult(guess);
+  }
+  return mockClassify(input ?? {});
+}
+
 /** NEVER throws. Falls back to the offline rules on any failure. */
 export async function classifyItem(input: SortInput): Promise<SortResult> {
   try {
@@ -46,5 +56,9 @@ export async function classifyItem(input: SortInput): Promise<SortResult> {
   } catch {
     // network, timeout, HTTP, parse or shape error: fall through to offline rules
   }
-  return { ...mockClassify(input ?? {}), source: 'mock' };
+  try {
+    return { ...(await offlineClassify(input)), source: 'mock' };
+  } catch {
+    return { ...mockClassify({}), source: 'mock' };
+  }
 }
