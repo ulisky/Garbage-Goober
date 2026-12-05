@@ -7,7 +7,7 @@ Every agent reads this file first. It is the single source of truth for folders,
 
 ## 1. Repo and git
 
-- One GitHub repo, `main` branch. P1 pushes the scaffold first (target: minute 15).
+- One GitHub repo, `main` branch. P1 pushes the scaffold first (it's already written: just push).
 - Each person works on their own branch: `p1-shell`, `p2-shop`, `p3-sort`, `p4-dropoff`, `p5-game`.
 - Commit and push to your branch at least every 20 minutes. Only P1 merges into `main`.
 - Copy of these docs lives in the repo at `docs/` (`docs/SPEC.md`, `docs/CONTRACTS.md`, `docs/handoffs/*`).
@@ -20,7 +20,7 @@ Every agent reads this file first. It is the single source of truth for folders,
 | **P1** Shell, integration, pitch | `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig*.json`, `tailwind.config.js`, `postcss.config.js`, `index.html`, `.env.example`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `src/components/**`, `src/shared/**`, `src/features/home/**`, `public/**`, `docs/**` (except `docs/status/P2-5.md`), `pitch/**`, `README.md` |
 | **P2** Shop scanner + alternatives | `src/features/shop/**` |
 | **P3** Trash sorter + AI | `src/features/sort/**`, `src/services/ai/**` |
-| **P4** Philly drop-off finder | `src/features/dropoff/**` |
+| **P4** Drop-off finder (any city) | `src/features/dropoff/**` |
 | **P5** Gamification | `src/game/**`, `src/features/rewards/**` |
 
 Rules:
@@ -31,7 +31,7 @@ Rules:
 
 ## 3. Routes and page entry files
 
-P1 creates every file below as a stub. The owner **replaces the stub contents** but keeps the file path and the **default export**.
+Every file below already exists in the scaffold as a stub. The owner **replaces the stub contents** but keeps the file path and the **default export**.
 
 | Route | File (default export) | Owner |
 |---|---|---|
@@ -47,9 +47,13 @@ P1 creates every file below as a stub. The owner **replaces the stub contents** 
 
 Layout (P1): a mobile-width container (`max-w-md mx-auto`), a top bar with app name and points pill (links to `/profile`), and a bottom nav: **Home · Shop · Sort · Map · Rewards**. Pages render inside it; **don't add your own bottom nav**.
 
-## 4. Shared types: `src/shared/types.ts` (P1 creates exactly this)
+## 4. Shared types: `src/shared/types.ts` (already in the scaffold)
+
+The app is **general, not tied to any city.** Rules use common US curbside guidance and always show a "rules vary by city" note.
 
 ```ts
+// FROZEN shared contract (CONTRACTS.md §4). Only P1 edits this file.
+
 // ---------- Materials & disposal ----------
 export type MaterialCategory =
   | 'plastic' | 'paper' | 'cardboard' | 'glass' | 'metal' | 'carton'
@@ -57,10 +61,10 @@ export type MaterialCategory =
   | 'hazardous' | 'bulky' | 'plastic-film' | 'styrofoam' | 'landfill';
 
 export type DisposalMethod =
-  | 'curbside'          // Philly blue bin
-  | 'dropoff'           // Sanitation Convenience Center or similar
-  | 'special-event'     // Household Hazardous Waste event
-  | 'retailer-takeback' // e.g. store bag bins, battery bins, electronics take-back
+  | 'curbside'          // regular recycling bin
+  | 'dropoff'           // recycling center / drop-off site
+  | 'special-event'     // household hazardous waste collection
+  | 'retailer-takeback' // store bag bins, battery bins, electronics take-back
   | 'donate'
   | 'compost'
   | 'trash';
@@ -73,7 +77,7 @@ export interface PackagingPart {
   material: string;           // "PET", "PP", "LDPE film", "cardboard", "aluminum"
   resinCode?: number;         // 1-7 for plastics
   weightPct: number;          // share of packaging weight; parts sum to 100
-  recyclableInPhilly: boolean;
+  recyclableCurbside: boolean; // accepted by most curbside programs (see rules.ts)
 }
 
 export interface Product {
@@ -82,44 +86,57 @@ export interface Product {
   brand: string;
   imageUrl?: string;
   categoryTags: string[];     // e.g. ["water", "beverage"]; used to match alternatives
-  stores: StoreChain[];       // where it's sold
+  stores: StoreChain[];
   price?: number;             // USD
   packaging: PackagingPart[];
-  recyclabilityPct: number;   // 0-100, = computeRecyclability(packaging)
-  grade: 'A' | 'B' | 'C' | 'D' | 'F';
-  tip?: string;               // "Keep the cap on! Philly takes #5 caps."
+  recyclabilityPct: number;   // 0-100
+  grade: Grade;
+  tip?: string;
   source: 'seed' | 'openfoodfacts';
 }
 
+export type Grade = 'A' | 'B' | 'C' | 'D' | 'F';
+
 // ---------- Sort (P3) ----------
 export interface SortResult {
-  itemName: string;               // "Hair dryer (no battery)"
+  itemName: string;
   category: MaterialCategory;
   method: DisposalMethod;
-  confidence: number;             // 0-1
-  summary: string;                // one sentence: "Small electronics can't go curbside. Take it to a Sanitation Convenience Center."
-  steps: string[];                // prep / what to do
+  confidence: number;         // 0-1
+  summary: string;            // one friendly sentence
+  steps: string[];
   warnings?: string[];
   source: 'ai' | 'mock';
 }
 
 export interface SortInput {
   text?: string;
-  imageDataUrl?: string;          // "data:image/jpeg;base64,..."
+  imageDataUrl?: string;      // "data:image/jpeg;base64,..."
 }
 
 // ---------- Drop-off (P4) ----------
+export interface LatLng { lat: number; lng: number; }
+
 export interface DropoffLocation {
-  id: string;                     // kebab-case, e.g. "scc-port-richmond"
+  id: string;                 // "osm-node-123456" or "sample-1"
   name: string;
-  type: 'city-center' | 'retailer' | 'nonprofit' | 'event';
-  address: string;
+  type: 'center' | 'container' | 'donation' | 'retailer' | 'event';
   lat: number;
   lng: number;
+  address?: string;
   accepts: MaterialCategory[];
-  hours: string;
+  hours?: string;
   url?: string;
-  notes?: string;                 // "Proof of Philly residency required"
+  notes?: string;
+  distanceKm?: number;
+  source: 'osm' | 'sample';
+}
+
+export interface DropoffQuery {
+  category?: MaterialCategory;
+  center?: LatLng;            // default: user's location
+  radiusKm?: number;          // default 8
+  limit?: number;
 }
 
 // ---------- Game (P5) ----------
@@ -133,13 +150,13 @@ export type PointsAction =
   | 'QUIZ_CORRECT';
 
 export interface AwardOptions {
-  refId?: string;                 // barcode, dropoff id, item name: used for de-dup
-  label?: string;                 // human text for the activity feed: "Scanned Dasani 20oz"
-  category?: MaterialCategory;    // lets badges like Battery Hero trigger
+  refId?: string;             // used for de-dup (once per action+refId per day)
+  label?: string;             // activity feed text
+  category?: MaterialCategory;
 }
 
 export interface AwardResult {
-  awarded: number;                // 0 if de-duplicated
+  awarded: number;            // 0 if de-duplicated
   total: number;
   leveledUp: boolean;
   newBadges: Badge[];
@@ -150,15 +167,15 @@ export interface Badge {
   name: string;
   emoji: string;
   description: string;
-  earnedAt?: string;              // ISO date if earned
+  earnedAt?: string;          // ISO
 }
 
 export interface ActivityItem {
   id: string;
   action: PointsAction | 'REDEEM';
-  points: number;                 // negative for redeem
+  points: number;             // negative for redeem
   label: string;
-  at: string;                     // ISO
+  at: string;                 // ISO
 }
 
 export interface Level { name: string; min: number; emoji: string; }
@@ -168,31 +185,65 @@ export interface Reward {
   name: string;
   cost: number;
   emoji: string;
-  partner: string;                // mock partner name
+  partner: string;            // mock partner
   description: string;
+}
+
+export interface GameSnapshot {
+  points: number;
+  level: Level;
+  nextLevel?: Level;
+  progressPct: number;        // 0-100 toward nextLevel
+  streak: number;
+  badges: Badge[];            // all badges, earned ones have earnedAt
+  activity: ActivityItem[];   // newest first
 }
 ```
 
-Also in `src/shared/philly.ts` (P1):
+And `src/shared/rules.ts`:
 
 ```ts
-export const PHILLY_CURBSIDE_RESIN_CODES = [1, 2, 5];
-export const PHILLY_CURBSIDE_YES = ['Paper (not shredded)', 'Flattened cardboard (grease-free)', 'Cartons', 'Glass bottles & jars', 'Metal cans, empty aerosol & paint cans', 'Plastics #1, #2, #5 (empty, rinsed, caps ON)'];
-export const PHILLY_CURBSIDE_NO = ['Plastic bags / bagged recycling', 'Food-soiled items', 'Takeout containers & disposable plates', 'Styrofoam', 'Batteries', 'Electronics', 'Needles', 'Hangers', 'Tissues & napkins', 'Pots, pans, ceramics', 'Wood', 'Shredded paper'];
-export const PHILLY_SCC_HOURS = 'Mon–Sat 8am–6pm (proof of Philly residency)';
+// FROZEN shared contract (CONTRACTS.md §4). Only P1 edits this file.
+// General recycling guidance that holds for most US curbside programs.
+// The app always reminds users that local rules vary.
+
+/** Plastic resin codes accepted by most curbside programs. */
+export const COMMON_CURBSIDE_RESIN_CODES = [1, 2, 5];
+
+export const CURBSIDE_YES = [
+  'Paper & mail (not shredded)',
+  'Flattened cardboard (grease-free)',
+  'Cartons (milk, juice, soup)',
+  'Glass bottles & jars',
+  'Metal cans & clean foil trays',
+  'Plastic bottles, jugs & tubs #1, #2, #5 (empty, rinsed)',
+];
+
+export const CURBSIDE_NO = [
+  'Plastic bags & film (use store drop-off bins)',
+  'Anything bagged (put recyclables in loose)',
+  'Food-soiled paper & greasy boxes',
+  'Styrofoam / foam #6',
+  'Batteries (fire risk!)',
+  'Electronics & cords',
+  'Needles & medical waste',
+  'Clothes hangers, hoses, cords (tanglers)',
+  'Tissues, napkins, paper towels',
+  'Ceramics, pots & pans',
+];
+
+export const LOCAL_RULES_DISCLAIMER =
+  'Rules vary by city. Check your local recycling program for the final word.';
 ```
 
 ## 5. Cross-feature APIs
 
-Only these imports may cross feature boundaries. P1 ships a **working stub** of each so nobody is blocked; the owner replaces the implementation and keeps the signature.
+Only these imports may cross feature boundaries. The scaffold ships a **working stub** of each so nobody is blocked; the owner replaces the implementation and keeps the signature.
 
-### 5.1 Game API (owner P5): `src/game/index.ts`
+### 5.1 Game API (owner P5): `src/game/index.ts` (re-exports; components live in `.tsx` files)
 ```ts
 export function awardPoints(action: PointsAction, opts?: AwardOptions): AwardResult;
-export function useGame(): {
-  points: number; level: Level; nextLevel?: Level; progressPct: number;
-  streak: number; badges: Badge[]; activity: ActivityItem[];
-};
+export function useGame(): GameSnapshot;
 export function GameToaster(): JSX.Element;      // P1 mounts once in the layout
 export function DailyChallengeCard(): JSX.Element; // P1 shows on Home
 ```
@@ -223,12 +274,14 @@ VITE_AI_KEY=
 VITE_AI_MODEL=            # optional override
 ```
 
-### 5.3 Drop-off API (owner P4): `src/features/dropoff/api.ts`
+### 5.3 Drop-off API (owner P4): `src/features/dropoff/api.tsx`
+Works in any city: live recycling points from OpenStreetMap (Overpass API, no key) near the user's location, with generated "sample" spots as the offline fallback.
 ```ts
-export function getDropoffsFor(category: MaterialCategory): DropoffLocation[];
-export function getDropoff(id: string): DropoffLocation | undefined;
+export async function findDropoffs(q: DropoffQuery): Promise<DropoffLocation[]>; // never throws, sorted by distance
+export async function getDropoff(id: string): Promise<DropoffLocation | undefined>;
 export function DropoffMiniList(props: { category: MaterialCategory; limit?: number }): JSX.Element;
-// renders up to `limit` (default 2) matching locations as small cards linking to /dropoff/:id
+// handles location + loading itself; renders up to `limit` (default 2) nearby matches linking to /dropoff/:id,
+// plus a "See all on map" link to /dropoff?category=<category>
 ```
 P3 embeds `<DropoffMiniList category={result.category} />` under sort results when `method` is `dropoff`, `special-event`, or `retailer-takeback`.
 
@@ -240,7 +293,7 @@ react react-dom react-router-dom zustand lucide-react clsx
 html5-qrcode leaflet react-leaflet canvas-confetti qrcode.react
 tailwindcss postcss autoprefixer typescript @types/leaflet @types/canvas-confetti
 ```
-Leaflet CSS is imported once by P1 in `src/main.tsx`: `import 'leaflet/dist/leaflet.css'`.
+Leaflet CSS is already imported in `src/main.tsx`: `import 'leaflet/dist/leaflet.css'`.
 
 ## 7. Shared UI and style
 
@@ -250,7 +303,7 @@ Leaflet CSS is imported once by P1 in `src/main.tsx`: `import 'leaflet/dist/leaf
 
 ## 8. Integration order (P1 runs this)
 
-1. **0:00–0:15** P1 pushes scaffold with every stub from §3 and §5. Everyone else uses this time to prep data and prompts locally, not in the repo.
+1. **0:00–0:10** P1 pushes the ready-made scaffold (already written and building). Everyone clones and creates their branch.
 2. **0:15–1:15** everyone builds on their branch.
 3. **1:15** merge freeze #1. P1 merges in this order (each one depends only on what's before it):
    1. `p5-game` (replaces game stub; everyone's points calls light up)
