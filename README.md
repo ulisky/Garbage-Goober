@@ -5,18 +5,21 @@ Gamified recycling app for Philadelphia. 2-hour build, 5 people, each using thei
 ## Files
 | File | What it is | Who reads it |
 |---|---|---|
+| [AGENTS.md](AGENTS.md) | Shared agent rules for **Codex** (and other `AGENTS.md`-compatible tools) | Codex / all agents |
+| [CLAUDE.md](CLAUDE.md) | **Claude Code** instructions (imports `AGENTS.md`) | Claude Code |
 | [SPEC.md](SPEC.md) | Product spec: problem, features (MVP vs stretch), Philly reference data | Everyone |
 | [CONTRACTS.md](CONTRACTS.md) | **Frozen** shared contracts: folder ownership, types, routes, cross-feature APIs, points table, merge order | Everyone + every agent |
-| [handoffs/P1-shell-integration-pitch.md](handoffs/P1-shell-integration-pitch.md) | Scaffold, layout, Home, merging, pitch + demo | P1 (suggested: Aiden) |
-| [handoffs/P2-shop-scanner.md](handoffs/P2-shop-scanner.md) | Barcode scan, recyclability %, greener alternatives at Target/Walmart | P2 |
-| [handoffs/P3-trash-sorter-ai.md](handoffs/P3-trash-sorter-ai.md) | Describe or photo → category + disposal method, LLM + offline fallback | P3 (needs an OpenAI or Anthropic key) |
-| [handoffs/P4-philly-dropoff-finder.md](handoffs/P4-philly-dropoff-finder.md) | Map/list of Philly drop-offs, Philly Rules sheet, check-in | P4 |
-| [handoffs/P5-gamification-rewards.md](handoffs/P5-gamification-rewards.md) | Points engine, levels, badges, streaks, rewards store, leaderboard | P5 |
+| `P1-shell-integration-pitch.md` *(not yet added)* | Scaffold, layout, Home, merging, pitch + demo | P1 (suggested: Aiden) |
+| [P2-shop-scanner.md](P2-shop-scanner.md) | Barcode scan, recyclability %, greener alternatives at Target/Walmart | P2 |
+| [P3-trash-sorter-ai.md](P3-trash-sorter-ai.md) | Describe or photo → category + disposal method, LLM + offline fallback | P3 (needs an OpenAI or Anthropic key) |
+| [P4-dropoff-finder.md](P4-dropoff-finder.md) | Map/list of drop-offs (any city via OpenStreetMap), offline fallback, check-in | P4 |
+| [P5-gamification-rewards.md](P5-gamification-rewards.md) | Points engine, levels, badges, streaks, rewards store, leaderboard | P5 |
 
 ## How to use
-1. Each person gives their agent **three files**: `SPEC.md`, `CONTRACTS.md`, and their own handoff.
-2. P1 pushes the scaffold by minute ~15. Everyone else preps data/prompts until then, then pulls and branches.
-3. Everyone only edits their own folders (CONTRACTS.md §2). Need a shared change or a new npm package? Ask P1.
+1. **Claude Code** automatically reads [CLAUDE.md](CLAUDE.md) and **OpenAI Codex** automatically reads [AGENTS.md](AGENTS.md). Just open the repo in your agent and tell it which role (`P1`–`P5`) you are.
+2. Each agent will read `SPEC.md`, `CONTRACTS.md`, and your role's handoff file before touching code.
+3. P1 pushes the scaffold by minute ~15. Everyone else preps data/prompts until then, then pulls and branches.
+4. Everyone only edits their own folders (CONTRACTS.md §2). Need a shared change or a new npm package? Ask P1.
 
 ## Timeline (120 min)
 | Time | What |
